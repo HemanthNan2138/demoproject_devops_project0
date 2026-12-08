@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: hemanthnan2138/flask-app:latest
+          image: hemanthnan2138/flask-app:6
           imagePullPolicy: Always
           ports:
             - containerPort: 5000

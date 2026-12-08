@@ -1,6 +1,9 @@
 from flask import Flask
+import os
 
 app = Flask(__name__)
+
+APP_VERSION = os.getenv("APP_VERSION", "3")
 
 HTML = """
 <!DOCTYPE html>
@@ -16,7 +19,6 @@ HTML = """
             text-align: center;
             padding-top: 150px;
         }
-
         .card {
             width: 600px;
             margin: auto;
@@ -24,41 +26,22 @@ HTML = """
             padding: 30px;
             border-radius: 10px;
         }
-
-        .footer {
-            position: fixed;
-            bottom: 10px;
-            right: 20px;
-            font-size: 12px;
-        }
     </style>
 </head>
 <body>
-
 <div class="card">
-    <h1>🚀 CI/CD Demo project: Application Deployment </h1>
-    <h2>Version 3</h2>
-
-    <p>Successfully deployed by Debdip Ghosh:</p>
-
-    <p>
-        GitHub → Jenkins → Docker → Docker Hub → Kubernetes
-    </p>
-
+    <h1>🚀 CI/CD Demo Project</h1>
+    <h2>Version {{VERSION}}</h2>
+    <p>GitHub → Jenkins → Docker → Docker Hub → Kubernetes</p>
     <h3>Application Running Successfully</h3>
 </div>
-
-<div class="footer">
-    Created by Debdip Ghosh
-</div>
-
 </body>
 </html>
 """
 
 @app.route("/")
 def home():
-    return HTML
+    return HTML.replace("{{VERSION}}", APP_VERSION)
 
 @app.route("/health")
 def health():

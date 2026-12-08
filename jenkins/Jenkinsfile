@@ -81,7 +81,7 @@ pipeline {
         sh '''
           kubectl -n demo get pods -o wide
           kubectl -n demo get deployment flask-app
-          kubectl -n demo get service flask-app
+          kubectl -n demo get service flask-service
         '''
       }
     }
