@@ -11,7 +11,7 @@ pipeline {
 
   environment {
     IMAGE_REPOSITORY = 'hemanthnan2138/flask-app'
-    DOCKERHUB_CREDENTIALS = credentials('dockerhub-credentials')
+    DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
     KUBECONFIG = '/var/lib/jenkins/.kube/config'
   }
 
